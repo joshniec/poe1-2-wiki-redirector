@@ -42,7 +42,13 @@
 
             if (!newHost) return;
 
-            const redirectUrl = `https://${newHost}${url.pathname.replace(/^\/wiki\//i,"/wiki/")}`; // Create the redirect URL
+            let newPath = url.pathname;
+            if (isFextraLife && newPath !== '/') {
+                // Fextralife pages have no /wiki/ prefix.
+                newPath = `/wiki${newPath}`;
+            }
+
+            const redirectUrl = `https://${newHost}${newPath}`; // Create the redirect URL
             console.log(`PoE Fandom or Fextralife intercepted:  ${info.url}\nRedirecting to ${redirectUrl}`);
             // Redirect the old request to new wiki
             chrome.tabs.update(info.tabId, {
